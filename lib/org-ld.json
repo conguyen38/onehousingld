@@ -1,0 +1,78 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "RealEstateAgent"
+      ],
+      "@id": "https://onehousing.vn/#organization",
+      "name": "OneHousing",
+      "legalName": "Công ty Cổ phần One Mount Real Estate",
+      "url": "https://onehousing.vn/",
+      "email": "cskh@onehousing.vn",
+      "telephone": "+84-1800-646-466",
+      "description": "OneHousing là đơn vị phân phối chính thức các dự án của chủ đầu tư và hàng hiệu quốc tế Masterise Homes: Branded Residences, LUMIÈRE Series và Masteri Collection.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Tầng 1, Tòa văn phòng T26, KĐT Times City, 458 Minh Khai, Phường Vĩnh Tuy",
+        "addressLocality": "Hà Nội",
+        "addressCountry": "VN"
+      },
+      "areaServed": [
+        "Hà Nội",
+        "TP. Hồ Chí Minh"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+84-1800-646-466",
+          "contactType": "customer service",
+          "areaServed": "VN",
+          "availableLanguage": "Vietnamese"
+        }
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://onehousing.vn/oh-logo-notagline.svg"
+      },
+      "image": "https://onehousing.vn/og-image.jpg",
+      "sameAs": [
+        "https://www.facebook.com/itsonehousing/",
+        "https://www.instagram.com/onehousingvn/"
+      ],
+      "location": [
+        {
+          "@type": "Place",
+          "name": "Trụ sở chính Hà Nội",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tầng 1, Tòa văn phòng T26, KĐT Times City, 458 Minh Khai, Phường Vĩnh Tuy",
+            "addressLocality": "Hà Nội",
+            "addressCountry": "VN"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Văn phòng Hồ Chí Minh",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tầng 7, Sảnh West Office - LUMIÈRE Riverside, 275 Võ Nguyên Giáp, Phường An Khánh",
+            "addressLocality": "TP. Hồ Chí Minh",
+            "addressCountry": "VN"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://onehousing.vn/#website",
+      "url": "https://onehousing.vn/",
+      "name": "OneHousing",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://onehousing.vn/#organization"
+      }
+    }
+  ]
+}
