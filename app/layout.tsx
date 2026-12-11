@@ -49,13 +49,17 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="vi" className={manrope.variable}>
       <head>
-        {/* Google tag (GTM-WGRJZD9J), installed manually as per Google's instructions */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGRJZD9J" />
+        {/* Consent Mode v2: analytics allowed by default, ads denied; restores the visitor's saved choice before GTM loads */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());"
+            __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}" +
+              "gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});" +
+              "try{var c=JSON.parse(localStorage.getItem('oh-cookie-consent')||'null');if(c){var g=function(b){return b?'granted':'denied'};gtag('consent','update',{analytics_storage:g(c.analytics),ad_storage:g(c.marketing),ad_user_data:g(c.marketing),ad_personalization:g(c.marketing)});}}catch(e){}" +
+              "gtag('js',new Date());"
           }}
         />
+        {/* Google tag (GTM-WGRJZD9J) */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WGRJZD9J" />
       </head>
       <body>
         <Preloader />

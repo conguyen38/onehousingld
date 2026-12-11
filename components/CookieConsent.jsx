@@ -30,6 +30,10 @@ export default function CookieConsent() {
     try {
       localStorage.setItem(KEY, JSON.stringify({ ...prefs, necessary: true, at: Date.now() }));
     } catch {}
+    try {
+      const g = (b) => (b ? 'granted' : 'denied');
+      window.gtag?.('consent', 'update', { analytics_storage: g(prefs.analytics), ad_storage: g(prefs.marketing), ad_user_data: g(prefs.marketing), ad_personalization: g(prefs.marketing) });
+    } catch {}
     setOpen(false);
   };
 
