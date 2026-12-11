@@ -459,3 +459,6 @@ html.ruler-grabbing,html.ruler-grabbing *{cursor:grabbing!important}
 
 /* Mobile: keep the hero title above the front clouds so they never wash out the text. */
 @media (max-width:720px){.hero2 .h2-top{position:relative;z-index:4}}
+
+/* Mobile: a flatter roof so the tops of the towers in the cover photo are not sliced by the roof line. */
+@media (max-width:720px){.seg-media img{-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,1.2 98.5,13 98.5,98.8 1.5,98.8 1.5,13' fill='black' stroke='black' stroke-width='12' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,1.2 98.5,13 98.5,98.8 1.5,98.8 1.5,13' fill='black' stroke='black' stroke-width='12' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}}
