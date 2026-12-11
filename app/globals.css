@@ -462,3 +462,6 @@ html.ruler-grabbing,html.ruler-grabbing *{cursor:grabbing!important}
 
 /* Mobile: a flatter roof so the tops of the towers in the cover photo are not sliced by the roof line. */
 @media (max-width:720px){.seg-media img{-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,1.2 98.5,13 98.5,98.8 1.5,98.8 1.5,13' fill='black' stroke='black' stroke-width='12' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='50,1.2 98.5,13 98.5,98.8 1.5,98.8 1.5,13' fill='black' stroke='black' stroke-width='12' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}}
+
+.fab{transition:opacity .6s ease,visibility 0s}
+html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:none;transition:none}
