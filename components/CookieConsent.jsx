@@ -11,11 +11,19 @@ export default function CookieConsent() {
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(KEY)) setOpen(true);
-    } catch {
-      setOpen(true);
-    }
+    let seen = false;
+    try { seen = !!localStorage.getItem(KEY); } catch {}
+    if (seen) return;
+    // Show only after the opening screen has finished.
+    const html = document.documentElement;
+    let t;
+    const show = () => { t = setTimeout(() => setOpen(true), 1200); };
+    if (!html.classList.contains('pl-lock') && !html.classList.contains('pl-hide')) { show(); return () => clearTimeout(t); }
+    const mo = new MutationObserver(() => {
+      if (!html.classList.contains('pl-lock') && !html.classList.contains('pl-hide')) { mo.disconnect(); show(); }
+    });
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    return () => { mo.disconnect(); clearTimeout(t); };
   }, []);
 
   const save = (prefs) => {

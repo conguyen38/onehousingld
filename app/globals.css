@@ -333,7 +333,7 @@ section[id]{scroll-margin-top:16px}
   .seg-copy{padding-top:0}
   .seg-name{font-size:clamp(30px,8vw,44px)}
   .seg-desc{margin-top:16px}
-  .seg-media,.seg-row:nth-child(even) .seg-media{order:3;align-self:center;width:min(86%,360px);margin:32px 0 6px;aspect-ratio:4/4.8}
+  .seg-media,.seg-row:nth-child(even) .seg-media{order:3;align-self:center;width:min(100%,440px);margin:32px 0 6px;aspect-ratio:1/1}
   .seg-media::before,.seg-row:nth-child(even) .seg-media::before{transform:translate(14px,14px)}
   .seg-tag{order:4;margin-top:30px;max-width:none}
   .seg-deco,.seg-row:nth-child(even) .seg-deco{width:50%}
