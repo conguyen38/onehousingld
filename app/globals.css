@@ -465,3 +465,15 @@ html.ruler-grabbing,html.ruler-grabbing *{cursor:grabbing!important}
 
 .fab{transition:opacity .6s ease,visibility 0s}
 html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+
+/* Header: logo left, links + contact button right */
+.hdr .wrap{justify-content:space-between!important;gap:24px}
+.hdr .logo{margin:0!important}
+.hdr-nav{display:flex;align-items:center;gap:30px}
+.hdr-link{color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:opacity .2s}
+.hdr-link:hover{opacity:.65}
+.hdr-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#094bf4;color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s ease}
+.hdr-cta:hover{background:#0a3fcf}
+.oh:has(.hero2) .hdr{padding-top:18px}
+@media (max-width:720px){.hdr-link{display:none}.hdr-cta{height:40px;padding:0 16px;font-size:14px}.hdr .logo img{height:28px!important}}
+@media (min-width:721px){.hero2 .h2-top{padding-top:clamp(96px,14vh,150px)}}
