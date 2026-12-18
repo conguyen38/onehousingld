@@ -472,8 +472,23 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 .hdr-nav{display:flex;align-items:center;gap:30px}
 .hdr-link{color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:opacity .2s}
 .hdr-link:hover{color:var(--ink);opacity:.65}
-.hdr-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#094bf4;color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s ease}
+.hdr-cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:#094bf4;color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s ease}
 .hdr-cta:hover,.hdr-cta:focus-visible{background:#0a3fcf;color:#fff}
 .oh:has(.hero2) .hdr{padding-top:18px}
 @media (max-width:720px){.hdr-link{display:none}.hdr-cta{height:40px;padding:0 16px;font-size:14px}.hdr .logo img{height:28px!important}}
 @media (min-width:721px){.hero2 .h2-top{padding-top:clamp(96px,14vh,150px)}}
+
+/* Hotline popup (desktop/tablet) */
+.phm-back{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,20,35,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:phmIn .25s ease}
+.phm{position:relative;width:min(100%,400px);padding:44px 32px 34px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);animation:phmUp .3s cubic-bezier(.2,.7,.2,1)}
+.phm-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font-size:26px;line-height:1;color:#555;cursor:pointer}
+.phm-x:hover{background:#f0f2f6}
+.phm-k{margin:0 0 8px;font-size:14px;color:#6b7280;letter-spacing:.04em;text-transform:uppercase}
+.phm-num{display:block;font-size:38px;font-weight:700;color:#094bf4;text-decoration:none;letter-spacing:.01em}
+.phm-d{margin:12px 0 24px;font-size:15px;line-height:1.5;color:#4b5563}
+.phm-call{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border-radius:999px;background:#094bf4;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.phm-call:hover{background:#0a3fcf;color:#fff}
+@keyframes phmIn{from{opacity:0}to{opacity:1}}
+@keyframes phmUp{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.hdr-ic{width:18px;height:18px;flex:none}
+@media (max-width:720px){.hdr-ic{width:16px;height:16px}}
