@@ -34,7 +34,7 @@ export default function HeaderCta() {
             <button type="button" className="phm-x" aria-label="Đóng" onClick={() => setOpen(false)}>×</button>
             <p className="phm-k">Hotline tư vấn</p>
             <a className="phm-num" href={TEL}>{PHONE}</a>
-            <p className="phm-d">Đội ngũ OneHousing sẵn sàng hỗ trợ bạn mỗi ngày.</p>
+            <p className="phm-d">Đội ngũ OneHousing sẵn sàng hỗ trợ bạn.</p>
             <a className="phm-call" href={TEL}>Gọi ngay</a>
           </div>
         </div>,
