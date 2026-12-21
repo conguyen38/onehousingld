@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 
 // Opening screen: plain white sheet with a transparent house-shaped window at the bottom (the page shows through it).
@@ -22,6 +23,8 @@ const HOUSE = (cx, cy, h) => {
 
 export default function Preloader() {
   const root = useRef(null);
+  // The opening screen belongs to the homepage only, and only when the visit starts there.
+  const onHome = useRef(usePathname() === '/').current;
 
   useEffect(() => {
     const el = root.current;
@@ -90,6 +93,7 @@ export default function Preloader() {
     return () => { ctx.revert(); unlock(); html.classList.remove('pl-lock', 'pl-hide'); };
   }, []);
 
+  if (!onHome) return null;
   return (
     <div className="pl" ref={root} aria-hidden="true">
       <svg className="pl-cover" preserveAspectRatio="none">
