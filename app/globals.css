@@ -500,14 +500,22 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
   .hdr-burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
   .hdr-burger span{display:block;width:18px;height:2px;border-radius:2px;background:#14182b}
 }
-.hm{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;justify-content:center;padding:32px 28px;background:#fff;animation:phmIn .25s ease}
-.hm-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:12px;background:#f0f2f6;font-size:28px;line-height:1;color:#222;cursor:pointer}
-.hm-nav{display:flex;flex-direction:column;gap:6px}
-.hm-link{padding:16px 4px;border-bottom:1px solid #e5e7eb;font-size:22px;font-weight:500;color:var(--ink);text-decoration:none}
-.hm-link:hover{color:var(--ink)}
-.hm-cta{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:999px;background:#094bf4;color:#fff;font-size:17px;font-weight:600;text-decoration:none}
+.hm-root{position:relative;display:none}
+.hdr{z-index:50}
+.hm-back{position:fixed;inset:0;z-index:1;background:rgba(15,20,35,.25);animation:phmIn .2s ease}
+.hdr-burger{position:relative;z-index:3}
+.hdr-burger span{transition:transform .25s ease,opacity .2s ease}
+.hm-root.open .hdr-burger{background:#fff}
+.hm-root.open .hdr-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hm-root.open .hdr-burger span:nth-child(2){opacity:0}
+.hm-root.open .hdr-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.hm-panel{position:absolute;z-index:2;top:calc(100% + 10px);right:0;width:min(290px,calc(100vw - 32px));padding:10px;border-radius:20px;background:#fff;box-shadow:0 24px 60px -20px rgba(10,20,50,.45);display:flex;flex-direction:column;gap:2px;transform-origin:top right;animation:hmDrop .22s cubic-bezier(.2,.7,.2,1)}
+.hm-link{padding:14px 14px;border-radius:12px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
+.hm-link:hover{color:var(--ink);background:#f3f5fa}
+.hm-cta{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;background:#094bf4;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
 .hm-cta:hover{color:#fff;background:#0a3fcf}
-@media (min-width:721px){.hm{display:none}}
+@keyframes hmDrop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:720px){.hm-root{display:block}}
 
 /* Market reports */
 .rp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
