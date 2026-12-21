@@ -535,7 +535,7 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 .rp-pb:hover:not(:disabled){border-color:#094bf4;color:#094bf4}
 .rp-pb.on{background:#094bf4;border-color:#094bf4;color:#fff}
 .rp-pb:disabled{opacity:.4;cursor:default}
-@media (max-width:980px){.rp-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+@media (max-width:1100px){.rp-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
 @media (max-width:620px){.rp-grid{grid-template-columns:1fr}}
 
 /* Market reports header: left-aligned title + four highlights */
@@ -544,3 +544,23 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 .rp-feat li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;color:#fff}
 .rp-ic{width:22px;height:22px;flex:none;color:rgba(255,255,255,.9)}
 @media (max-width:720px){.rp-feat{grid-template-columns:1fr;gap:14px;margin-top:20px}.rp-feat li{font-size:15px}}
+
+/* Market reports: year filter on the left */
+.rp-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+.rp-filter{position:sticky;top:24px}
+.rp-fh{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.rp-fl{display:flex;flex-direction:column;gap:4px}
+.rp-fb{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:16px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.rp-fb em{font-style:normal;font-size:13px;color:#9aa1ae}
+.rp-fb:hover{background:#f1f4fb}
+.rp-fb.on{background:#094bf4;color:#fff}
+.rp-fb.on em{color:rgba(255,255,255,.75)}
+@media (max-width:980px){
+  .rp-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+  .rp-filter{position:static}
+  .rp-fh{display:none}
+  .rp-fl{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .rp-fl::-webkit-scrollbar{display:none}
+  .rp-fb{width:auto;flex:none;gap:8px;padding:9px 16px;border:1px solid #dfe3ec;border-radius:999px;font-size:15px}
+  .rp-fb.on{border-color:#094bf4}
+}
