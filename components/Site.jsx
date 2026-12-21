@@ -134,7 +134,22 @@ export default function Site({ route }) {
       const hero = document.querySelector('.hero2');
       const stage = hero && hero.querySelector('.hero-stage');
       const limit = hero ? ((stage && stage.offsetHeight) || window.innerHeight) : Infinity;
-      hdr.classList.toggle('hdr-stuck', window.scrollY > limit);
+      const stuck = hdr.classList.contains('hdr-stuck') && hdr.classList.contains('hdr-show');
+      // small hysteresis so it never flickers around the threshold
+      const next = stuck ? window.scrollY > limit - 80 : window.scrollY > limit;
+      if (next === stuck) return;
+      clearTimeout(hdr._hdrT);
+      if (next) {
+        // mount hidden (above the viewport), then slide in on the next frames so the transition really runs
+        hdr.classList.remove('hdr-out');
+        hdr.classList.add('hdr-stuck');
+        void hdr.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => hdr.classList.add('hdr-show')));
+      } else {
+        hdr.classList.add('hdr-out');
+        hdr.classList.remove('hdr-show');
+        hdr._hdrT = setTimeout(() => hdr.classList.remove('hdr-stuck', 'hdr-out'), 420);
+      }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
