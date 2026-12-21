@@ -12,7 +12,7 @@
 /* Standard section heading (.h2, home segments): light 300, 32px. "Đối tác chiến lược" is the one larger exception (40px) (.strategic-title). */
 .h2,.segs-title{font-size:32px;line-height:1.2;font-weight:300;letter-spacing:-0.02em}
 .display{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:600;letter-spacing:-0.02em}
-.pagehead h1{font-size:clamp(30px,3.6vw,44px);line-height:1.15;font-weight:600;letter-spacing:-0.02em}
+.pagehead h1{font-size:clamp(32px,4.4vw,56px);line-height:1.2;font-weight:300;letter-spacing:-0.025em}
 
 /* Hero title: uniform deep black/carbon across all words (light 300 base + medium 500 accents). */
 .h2-title{max-width:960px;font-size:clamp(32px,5.2vw,68px);line-height:1.14;letter-spacing:-0.028em;font-weight:300;color:var(--carbon)}
@@ -479,7 +479,7 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 @media (min-width:721px){.hero2 .h2-top{padding-top:clamp(96px,14vh,150px)}}
 
 /* Hotline popup (desktop/tablet) */
-.phm-back{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,20,35,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:phmIn .25s ease}
+.phm-back{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(214,230,255,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:phmIn .25s ease}
 .phm{position:relative;width:min(100%,400px);padding:44px 32px 34px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);animation:phmUp .3s cubic-bezier(.2,.7,.2,1)}
 .phm-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font-size:26px;line-height:1;color:#555;cursor:pointer}
 .phm-x:hover{background:#f0f2f6}
@@ -500,17 +500,18 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
   .hdr-burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:40px;height:40px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
   .hdr-burger span{display:block;width:18px;height:2px;border-radius:2px;background:#14182b}
 }
-.hm-root{position:relative;display:none}
+.hm-root{display:none}
+.hdr .wrap{position:relative}
 .hdr{z-index:50}
-.hm-back{position:fixed;inset:0;z-index:1;background:rgba(15,20,35,.25);animation:phmIn .2s ease}
+.hm-back{position:fixed;inset:0;z-index:1;background:rgba(214,230,255,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:phmIn .2s ease}
 .hdr-burger{position:relative;z-index:3}
 .hdr-burger span{transition:transform .25s ease,opacity .2s ease}
 .hm-root.open .hdr-burger{background:#fff}
 .hm-root.open .hdr-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .hm-root.open .hdr-burger span:nth-child(2){opacity:0}
 .hm-root.open .hdr-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.hm-panel{position:absolute;z-index:2;top:calc(100% + 10px);right:0;width:min(290px,calc(100vw - 32px));padding:10px;border-radius:20px;background:#fff;box-shadow:0 24px 60px -20px rgba(10,20,50,.45);display:flex;flex-direction:column;gap:2px;transform-origin:top right;animation:hmDrop .22s cubic-bezier(.2,.7,.2,1)}
-.hm-link{padding:14px 14px;border-radius:12px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
+.hm-panel{position:absolute;z-index:2;top:calc(100% + 8px);left:var(--hm-x,16px);right:var(--hm-x,16px);padding:8px 12px;border-radius:20px;background:#fff;box-shadow:0 24px 60px -20px rgba(10,20,50,.45);display:flex;flex-direction:column;gap:2px;transform-origin:top center;animation:hmDrop .22s cubic-bezier(.2,.7,.2,1)}
+.hm-link{padding:15px 12px;border-radius:12px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
 .hm-link:hover{color:var(--ink);background:#f3f5fa}
 .hm-cta{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:14px;background:#094bf4;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
 .hm-cta:hover{color:#fff;background:#0a3fcf}
@@ -536,7 +537,7 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 .rp-pb.on{background:#094bf4;border-color:#094bf4;color:#fff}
 .rp-pb:disabled{opacity:.4;cursor:default}
 @media (max-width:1100px){.rp-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
-@media (max-width:620px){.rp-grid{grid-template-columns:1fr}}
+@media (max-width:620px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rp-card{border-radius:16px}.rp-body{padding:12px 12px 14px;gap:8px}.rp-title{font-size:14px;line-height:1.35}.rp-more{font-size:13px;padding-top:2px}.rp-new{top:8px;left:8px;padding:3px 8px;font-size:11px;border-radius:6px}}
 
 /* Market reports header: left-aligned title + four highlights */
 .pagehead.rp-head .wrap{align-items:flex-start;text-align:left}
@@ -564,3 +565,132 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
   .rp-fb{width:auto;flex:none;gap:8px;padding:9px 16px;border:1px solid #dfe3ec;border-radius:999px;font-size:15px}
   .rp-fb.on{border-color:#094bf4}
 }
+
+.hdr-burger:focus{outline:none}.hdr-burger:focus-visible{outline:2px solid #094bf4;outline-offset:2px}
+.rp-card{position:relative}
+.rp-new{position:absolute;top:14px;left:14px;z-index:1;padding:5px 12px;border-radius:8px;background:#16c25a;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+
+.rp-img{flex:none;aspect-ratio:16/10;object-fit:cover}
+.rp-new{left:50%;right:auto;transform:translateX(-50%)}
+/* Original OneHousing market-report hero image. */
+.pagehead.rp-head{background:linear-gradient(90deg,rgba(12,43,74,.38),rgba(12,43,74,.12)),url("/img/reports/market-hero.webp") center 58% / cover no-repeat #7299bb}
+
+/* Report-specific cover statements are taken from the linked reports. */
+.rp-cover{position:relative;display:block;flex:none;width:100%;aspect-ratio:16/10;overflow:hidden;background:#071b49;color:white;isolation:isolate}
+.rp-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.rp-card:hover .rp-cover-image{transform:scale(1.05)}
+.rp-cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,12,37,.28) 0%,rgba(1,12,37,.06) 30%,rgba(1,12,37,.93) 100%)}
+.rp-cover-brand,.rp-cover-issue,.rp-cover-copy{position:absolute;z-index:1}
+.rp-cover-brand{top:14px;left:16px;font-size:9px;font-weight:800;letter-spacing:.08em}.rp-cover-brand span{color:#b5cff2;font-size:8px;font-weight:500;letter-spacing:.04em}
+.rp-cover-issue{top:12px;right:15px;text-align:right;font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.08em;color:#d4e4fa}
+.rp-cover-copy{left:16px;right:16px;bottom:15px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.rp-cover-copy strong{max-width:95%;font-size:clamp(15px,1.32vw,20px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 8px #00112f}
+.rp-cover-tag{padding:4px 7px;border:1px solid rgba(198,245,95,.6);border-radius:3px;background:rgba(5,26,48,.82);color:#d3fa81;font-size:8px;font-weight:800;letter-spacing:.06em}.rp-cover-tag b{font-size:12px;line-height:0}.rp-cover-tag-down{color:#ffb7a9;border-color:#ff9e90}.rp-cover-tag-flat{color:#a9dcff;border-color:#91d1ff}
+.rp-cover-1 .rp-cover-image{object-position:48% center;filter:saturate(1.15)}
+.rp-cover-2 .rp-cover-image{object-position:60% center;filter:hue-rotate(8deg)}
+.rp-cover-3 .rp-cover-image{object-position:40% center;filter:hue-rotate(-8deg)}
+.rp-new{left:14px;right:auto;top:14px;transform:none}
+
+/* Sub-page type: same light weight / tracking as the homepage headings */
+.rp-feat li{font-weight:400}
+.pol-h{font-weight:400;letter-spacing:-0.02em}
+.pagehead p.lead{font-weight:300}
+
+/* Mobile: show mostly sky behind the title, keep the building to a small corner */
+@media (max-width:720px){.pagehead.rp-head{background-size:auto 175%,auto 175%;background-position:0 0,12% 0%}}
+
+/* "Xem báo cáo" as an outlined button */
+.rp-more{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:0 18px;height:44px;border:1.5px solid #094bf4;border-radius:8px;background:transparent;font-size:15px;font-weight:600;color:#094bf4;transition:background .25s ease,color .25s ease}
+.rp-card:hover .rp-more{background:#094bf4;color:#fff}
+@media (max-width:620px){.rp-more{height:38px;padding:0 10px;font-size:13px;border-radius:7px}}
+
+/* Mobile: the year filter becomes a floating button (bottom centre) that opens a small sheet */
+.rp-fab,.rp-sheet-back{display:none}
+@media (max-width:720px){
+  .rp-filter{display:none}
+  .rp-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;left:16px;bottom:22px;z-index:60;height:46px;padding:0 22px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:radial-gradient(120% 160% at 30% 0%,#b9d6ff 0%,#dbe9ff 55%,#eef4ff 100%);color:#0b3fd1;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(60,120,255,.45),0 0 0 6px rgba(160,200,255,.18);backdrop-filter:blur(10px);transform:translateY(20px);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  .rp-fab.show{opacity:1;transform:none;pointer-events:auto}
+  .rp-sheet-back{display:flex;align-items:flex-end;justify-content:flex-start;position:fixed;inset:0;z-index:100000;padding:0 16px 84px;background:rgba(214,230,255,.55);backdrop-filter:blur(3px);animation:phmIn .2s ease}
+  .rp-sheet{width:min(100%,360px);padding:10px;border-radius:22px;background:#fff;box-shadow:0 24px 60px -20px rgba(10,20,50,.5);animation:hmDrop .22s cubic-bezier(.2,.7,.2,1);transform-origin:bottom left}
+  .rp-sheet-h{margin:8px 12px 6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+  .rp-sb{display:block;width:100%;padding:14px 14px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
+  .rp-sb.on{background:#094bf4;color:#fff}
+}
+
+/* Report cards without thumbnail: title, grey date, button; tinted glow on hover */
+.rp-card{position:relative;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease,background .35s ease}
+.rp-card:hover{background:radial-gradient(120% 140% at 0% 0%,#d6e6ff 0%,#e9f1ff 55%,#f6f9ff 100%);border-color:#b9d1ff;box-shadow:0 22px 44px -26px rgba(40,100,255,.5)}
+.rp-body{gap:8px;padding:26px 26px 26px;min-height:210px}
+.rp-title{font-size:20px;line-height:1.35}
+.rp-date{display:block;font-size:14px;font-weight:400;color:#8a909c}
+.rp-more{margin-top:auto}
+.rp-body .rp-date+.rp-more,.rp-body .rp-title+.rp-more{margin-top:auto}
+.rp-card .rp-new{top:16px;right:16px;left:auto}
+@media (max-width:620px){.rp-body{padding:16px 14px 16px;min-height:180px}.rp-title{font-size:15px}.rp-date{font-size:12.5px}.rp-card .rp-new{top:10px;right:10px}}
+.rp-card .rp-new{top:auto;bottom:26px;right:24px;left:auto;transform:none}
+@media (max-width:620px){.rp-card .rp-new{bottom:20px;right:12px;padding:3px 8px;font-size:11px}}
+.rp-dline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rp-card .rp-dline .rp-new{position:static;top:auto;bottom:auto;left:auto;right:auto;transform:none;padding:2px 9px;font-size:12px;border-radius:6px;box-shadow:none}
+.rp-body{gap:10px}
+.rp-more{margin-top:auto}
+.rp-dline{margin-bottom:22px}
+@media (max-width:620px){.rp-dline{margin-bottom:16px;gap:8px}.rp-card .rp-dline .rp-new{font-size:11px;padding:2px 7px}}
+
+/* Vertical list layout: one report per row */
+.rp-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+.rp-card{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;height:auto;border-radius:18px}
+.rp-card:hover{transform:translateY(-2px)}
+.rp-body{flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;min-height:0;padding:24px 28px}
+.rp-title{flex:1;min-width:0;font-size:19px}
+.rp-body .rp-title{order:1}
+.rp-dline{order:2;margin:0;flex:none;min-width:150px;justify-content:flex-start}
+.rp-more{order:3;margin:0;flex:none}
+@media (max-width:720px){
+  .rp-grid{gap:10px!important}
+  .rp-card{border-radius:16px}
+  .rp-body{flex-direction:column;align-items:flex-start;gap:8px;padding:16px 16px 18px}
+  .rp-title{font-size:16px;order:1;flex:none}
+  .rp-dline{order:2;min-width:0;margin:0}
+  .rp-more{order:3;margin-top:8px}
+}
+@media (max-width:620px){.rp-body{min-height:0}.rp-dline{margin-bottom:0}.rp-more{margin-top:6px}}
+
+/* Title + "Mới" tag on one row, date underneath */
+.rp-left{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;order:1}
+.rp-trow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.rp-trow .rp-title{flex:0 1 auto;order:0}
+.rp-card .rp-trow .rp-new{position:static;transform:none;padding:2px 9px;font-size:12px;border-radius:6px;box-shadow:none}
+.rp-left .rp-date{order:0}
+.rp-more{order:2}
+@media (max-width:720px){.rp-left{flex:none;gap:4px}.rp-more{margin-top:10px;order:2}.rp-card .rp-trow .rp-new{font-size:11px;padding:2px 7px}}
+@media (max-width:720px){.rp-head+.sec{padding-top:16px}}
+
+/* Mobile year filter: regular in-flow button above the list (theme button style) */
+@media (max-width:720px){
+  .rp-fab{position:static;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;margin:0 0 14px;border:1.5px solid #094bf4;border-radius:8px;background:#fff;color:#094bf4;font:inherit;font-size:15px;font-weight:600;box-shadow:none;backdrop-filter:none;opacity:1;transform:none;pointer-events:auto;cursor:pointer;transition:background .25s ease,color .25s ease}
+  .rp-fab:hover,.rp-fab:active{background:#094bf4;color:#fff}
+  .rp-sheet-back{padding:0 16px 24px;background:rgba(214,230,255,.55);backdrop-filter:blur(3px)}
+  .rp-sheet{width:100%;max-width:none}
+}
+@media (min-width:721px){.rp-more{align-self:center;margin:0}.rp-body{align-items:center}}
+.rp-more{gap:8px}
+.rp-ext{flex:none;transition:transform .25s ease}
+.rp-card:hover .rp-ext{transform:translate(2px,-2px)}
+.hm-root.open .hdr-burger:focus-visible{outline:none}
+.hm-link{display:flex;align-items:center;gap:14px}
+.hm-ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:11px;background:#eef3ff;color:#094bf4}
+.hm-cta{margin:8px 0 4px}
+.hm-cta svg{flex:none}
+
+/* Result count (left) + compact mobile filter button (right) */
+.rp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.rp-total{margin:0;font-size:15px;color:#6b7280}
+.rp-total b{color:var(--ink);font-weight:600}
+@media (max-width:720px){
+  .rp-fab{height:34px;padding:0 12px;margin:0;gap:6px;font-size:13.5px;border-radius:8px;border-width:1.3px}
+  .rp-fab svg{width:15px;height:15px}
+}
+
+/* Homepage header: reappears as a sticky white bar after the first section */
+.oh:has(.hero2) .hdr.hdr-stuck{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bone);box-shadow:0 8px 24px -16px rgba(10,20,50,.25);animation:hdrIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes hdrIn{from{transform:translateY(-100%)}to{transform:none}}

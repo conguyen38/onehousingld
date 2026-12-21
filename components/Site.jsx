@@ -124,6 +124,29 @@ export default function Site({ route }) {
     };
   }, []);
 
+  // Homepage: the header floats over the hero, then comes back as a sticky bar once the first section has scrolled past.
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const hdr = document.querySelector('.hdr');
+      if (!hdr) return;
+      const hero = document.querySelector('.hero2');
+      const stage = hero && hero.querySelector('.hero-stage');
+      const limit = hero ? ((stage && stage.offsetHeight) || window.innerHeight) : Infinity;
+      hdr.classList.toggle('hdr-stuck', window.scrollY > limit);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   // Recede the hero as the projects section slides over it.
   useEffect(() => {
     const hero = document.querySelector('.hero2');
