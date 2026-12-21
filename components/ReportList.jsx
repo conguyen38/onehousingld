@@ -23,7 +23,7 @@ export default function ReportList({ items, perPage }) {
             <a className="rp-card" href={r.url} target="_blank" rel="noopener">
               {r.image ? <img className="rp-img" src={r.image} alt="" loading="lazy" /> : <span className="rp-img rp-ph" aria-hidden="true" />}
               <span className="rp-body">
-                {(r.tag || r.date) && <span className="rp-meta">{[r.tag, r.date].filter(Boolean).join(' · ')}</span>}
+                
                 <span className="rp-title">{r.title}</span>
                 <span className="rp-more">Xem báo cáo <i aria-hidden="true">→</i></span>
               </span>
