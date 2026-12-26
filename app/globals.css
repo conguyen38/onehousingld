@@ -714,3 +714,23 @@ html.pl-lock .fab,html.pl-hide .fab{opacity:0;visibility:hidden;pointer-events:n
 .oh:has(.hero2) .hdr.hdr-stuck.hdr-show{transform:translateY(0);opacity:1;transition:transform .6s cubic-bezier(.22,.8,.2,1),opacity .5s ease}
 .oh:has(.hero2) .hdr.hdr-stuck.hdr-out{transition:transform .35s ease,opacity .3s ease}
 @media (prefers-reduced-motion:reduce){.oh:has(.hero2) .hdr.hdr-stuck.hdr-show,.oh:has(.hero2) .hdr.hdr-stuck.hdr-out{transition:none}}
+
+/* Survey landing (/khao-sat): single focused card, no header/footer/floating buttons */
+.oh:has(.sv-solo) .hdr,.oh:has(.sv-solo) .ftr,.oh:has(.sv-solo) .fab,.oh:has(.sv-solo) .skip{display:none!important}
+.sv-solo{min-height:100svh;display:flex;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,#f6f9ff 100%),url("/img/sky/sky-back.webp") center top / cover no-repeat #8cc7ff}
+.sv-wrap{width:100%;max-width:680px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.sv-logo{height:36px;width:auto;display:block}
+.sv-panel{width:100%;padding:clamp(28px,5vw,48px);border-radius:28px;background:rgba(255,255,255,.92);box-shadow:0 30px 70px -36px rgba(20,60,160,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sv-panel h1{margin:0;font-size:clamp(28px,4.2vw,40px);line-height:1.15;font-weight:300;letter-spacing:-.025em;text-wrap:balance;color:var(--ink)}
+.sv-lead{margin:16px 0 0;font-size:17px;line-height:1.65;color:#2f3a55}
+.sv-list{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.sv-list li{display:flex;align-items:flex-start;gap:14px}
+.sv-list p{margin:0;font-size:16px;line-height:1.6;color:#4a5160}
+.sv-list b{font-weight:600;color:var(--ink)}
+.sv-list .sv-hl{color:#c23a1f}
+.sv-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#094bf4}
+.sv-btn{margin-top:32px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:14px;background:#094bf4;color:#fff;font-size:17px;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -14px rgba(9,75,244,.7);transition:background .25s ease,transform .25s ease}
+.sv-btn:hover{color:#fff;background:#0a3fcf;transform:translateY(-2px)}
+.sv-btn svg{transition:transform .25s ease}
+.sv-btn:hover svg{transform:translateX(3px)}
+@media (max-width:720px){.sv-logo{height:30px}.sv-panel{border-radius:22px}.sv-lead{font-size:16px}.sv-wrap{justify-content:flex-start;padding-top:28px}}
